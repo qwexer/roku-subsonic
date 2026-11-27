@@ -128,7 +128,8 @@ function SubsonicSearch3(baseUrl as string, user as string, password as string, 
 end function
 
 function SubsonicCoverArtUrl(baseUrl as string, user as string, password as string, coverArtId as string, size as integer) as string
-    salt = GenerateSalt()
+    ' Use a stable salt so URLs are identical across calls and Roku can cache images.
+    salt = "roku-subsonic"
     token = TokenAuth(password, salt)
     url = baseUrl + "/rest/getCoverArt.view?id=" + UrlEncode(coverArtId)
     url = url + "&size=" + size.ToStr()
@@ -137,7 +138,7 @@ function SubsonicCoverArtUrl(baseUrl as string, user as string, password as stri
 end function
 
 function SubsonicStreamUrl(baseUrl as string, user as string, password as string, songId as string) as string
-    salt = GenerateSalt()
+    salt = "roku-subsonic"
     token = TokenAuth(password, salt)
     url = baseUrl + "/rest/stream.view?id=" + UrlEncode(songId)
     url = url + "&" + SubsonicAuthQuery(user, token, salt)

@@ -38,6 +38,8 @@ sub playTrack(trackId as string)
     m.album.text = song.album
     if song.coverArt <> invalid then
         m.art.uri = SubsonicCoverArtUrl(m.baseUrl, m.user, m.pass, song.coverArt, 320)
+    else
+        m.art.uri = "pkg:/images/placeholder.png"
     end if
 
     url = SubsonicStreamUrl(m.baseUrl, m.user, m.pass, trackId)

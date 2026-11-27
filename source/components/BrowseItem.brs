@@ -8,5 +8,7 @@ sub update()
     pc = m.top.findNode("poster")
     if content.HDPosterUrl <> invalid and content.HDPosterUrl <> "" then
         pc.uri = content.HDPosterUrl
+    else
+        pc.uri = "pkg:/images/placeholder.png"
     end if
 end sub
