@@ -19,6 +19,11 @@ sub onSearch()
     res = SubsonicSearch3(m.baseUrl, m.user, m.pass, q)
     content = CreateObject("roSGNode", "ContentNode")
     count = 0
+    if res = invalid then
+        m.empty.text = "Network or auth error. Check settings."
+        m.list.content = content
+        return
+    end if
     if res <> invalid then
         if res.artist <> invalid then
             for each a in res.artist

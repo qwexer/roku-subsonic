@@ -5,5 +5,6 @@
         <Label id="title" text="Browse" translation="[60,20]" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
         <MarkupList id="list" translation="[60,80]" itemComponentName="BrowseItem" itemSize="[1000,90]" itemSpacing="[0,10]" />
         <Label id="empty" text="" translation="[60,120]" color="0xAAAAAAFF" />
+        <Button id="retry" text="Retry" translation="[60,180]" visible="false" />
     </children>
 </component>
