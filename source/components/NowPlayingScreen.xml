@@ -1,8 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component name="NowPlayingScreen" extends="Group">
+    <interface>
+        <field id="playTrackId" type="string" onChange="onPlayTrackId" />
+    </interface>
     <script type="text/brightscript" uri="pkg:/source/components/NowPlayingScreen.brs" />
     <children>
-        <Label id="title" text="Now Playing" translation="[60,60]" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
-        <Label id="body" text="Track info, art, controls (placeholder)" translation="[60,120]" color="0xAAAAAAFF" />
+        <Poster id="art" width="320" height="320" translation="[60,60]" />
+        <Label id="title" text="" translation="[420,80]" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+        <Label id="artist" text="" translation="[420,130]" color="0xAAAAAAFF" />
+        <Label id="album" text="" translation="[420,170]" color="0xAAAAAAFF" />
+        <Label id="progress" text="0:00" translation="[420,230]" color="0xFFFFFFFF" />
+        <Audio id="player" />
+        <Timer id="poll" repeat="true" duration="1" />
     </children>
 </component>
