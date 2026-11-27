@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="BrowseScreen" extends="Group">
+    <script type="text/brightscript" uri="pkg:/source/components/BrowseScreen.brs" />
+    <children>
+        <Label id="title" text="Browse" translation="[60,20]" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+        <MarkupList id="list" translation="[60,80]" itemComponentName="BrowseItem" itemSize="[1000,90]" itemSpacing="[0,10]" />
+        <Label id="empty" text="" translation="[60,120]" color="0xAAAAAAFF" />
+    </children>
+</component>

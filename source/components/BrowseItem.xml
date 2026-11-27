@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="BrowseItem" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="update" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/source/components/BrowseItem.brs" />
+    <children>
+        <Poster id="poster" width="80" height="80" />
+        <Label id="label" translation="[90,25]" color="0xFFFFFFFF" />
+    </children>
+</component>
