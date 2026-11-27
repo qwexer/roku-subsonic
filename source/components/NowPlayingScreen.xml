@@ -2,6 +2,8 @@
 <component name="NowPlayingScreen" extends="Group">
     <interface>
         <field id="playTrackId" type="string" onChange="onPlayTrackId" />
+        <field id="queueIds" type="array" onChange="onQueueIds" />
+        <field id="shuffleAll" type="boolean" onChange="onShuffleAll" />
     </interface>
     <script type="text/brightscript" uri="pkg:/source/components/NowPlayingScreen.brs" />
     <children>

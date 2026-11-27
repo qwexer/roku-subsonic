@@ -9,6 +9,9 @@ sub init()
     m.player = m.top.findNode("player")
     m.poll = m.top.findNode("poll")
     m.poll.observeField("fire", "onPoll")
+    m.player.observeField("state", "onPlayerState")
+    m.resumePosition = 0
+    m.pendingSeek = 0
 
     reg = CreateObject("roRegistrySection", "SubsonicSettings")
     m.baseUrl = reg.Read("url")
@@ -18,7 +21,39 @@ sub init()
     m.queue = []
     m.queueIndex = 0
     m.playing = false
+    m.shuffle = false
     m.top.setFocus(true)
+
+    ' Resume last track if stored
+    reg = CreateObject("roRegistrySection", "SubsonicSettings")
+    lastId = reg.Read("lastTrackId")
+    if lastId <> "" then
+        lp = reg.Read("lastPosition")
+        if lp <> "" then m.resumePosition = lp.ToInt()
+        m.top.playTrackId = lastId
+    end if
+end sub
+
+sub onQueueIds()
+    ids = m.top.queueIds
+    if ids = invalid then return
+    m.queue = ids
+    m.queueIndex = 0
+end sub
+
+sub onShuffleAll()
+    if not m.top.shuffleAll then return
+    songs = SubsonicGetRandomSongs(m.baseUrl, m.user, m.pass, 50)
+    if songs = invalid then return
+    m.queue = []
+    for each s in songs
+        m.queue.push(s.id)
+    end for
+    m.queueIndex = 0
+    if m.queue.count() > 0 then
+        playTrack(m.queue[0])
+    end if
+    m.top.shuffleAll = false
 end sub
 
 sub onPlayTrackId()
@@ -28,6 +63,7 @@ sub onPlayTrackId()
 end sub
 
 sub playTrack(trackId as string)
+    m.currentTrackId = trackId
     song = SubsonicGetSong(m.baseUrl, m.user, m.pass, trackId)
     if song = invalid then
         m.title.text = "Failed to load track"
@@ -49,7 +85,16 @@ sub playTrack(trackId as string)
     m.player.content = content
     m.player.control = "play"
     m.playing = true
+    m.pendingSeek = m.resumePosition
+    m.resumePosition = 0
     m.poll.control = "start"
+end sub
+
+sub onPlayerState()
+    if m.player.state = "playing" and m.pendingSeek > 0 then
+        m.player.seek = m.pendingSeek
+        m.pendingSeek = 0
+    end if
 end sub
 
 sub onPoll()
@@ -88,6 +133,7 @@ function onKeyEvent(key as string, press as boolean) as boolean
         if m.playing then
             m.player.control = "pause"
             m.playing = false
+            saveResume()
         else
             m.player.control = "resume"
             m.playing = true
@@ -99,6 +145,57 @@ function onKeyEvent(key as string, press as boolean) as boolean
     else if key = "rewind" or key = "left" then
         playPrev()
         return true
+    else if key = "options" or key = "*" then
+        toggleShuffle()
+        return true
+    else if key = "back" then
+        saveResume()
+        return false
     end if
     return false
 end function
+
+sub toggleShuffle()
+    m.shuffle = not m.shuffle
+    if m.shuffle and m.queue.count() > 1 then
+        ' Fisher-Yates on a copy, keeping current track first
+        cur = invalid
+        if m.queueIndex < m.queue.count() then
+            cur = m.queue[m.queueIndex]
+        end if
+        arr = []
+        for each q in m.queue
+            arr.push(q)
+        end for
+        n = arr.count()
+        for i = n - 1 to 1 step -1
+            j = rnd(i + 1) - 1
+            tmp = arr[i]
+            arr[i] = arr[j]
+            arr[j] = tmp
+        end for
+        ' move current to front
+        if cur <> invalid then
+            newArr = [cur]
+            for each q in arr
+                if q <> cur then newArr.push(q)
+            end for
+            arr = newArr
+        end if
+        m.queue = arr
+        m.queueIndex = 0
+    end if
+    if m.shuffle then
+        m.progress.text = m.progress.text + "  [shuffle]"
+    end if
+end sub
+
+sub saveResume()
+    if m.currentTrackId = invalid or m.currentTrackId = "" then return
+    reg = CreateObject("roRegistrySection", "SubsonicSettings")
+    reg.Write("lastTrackId", m.currentTrackId)
+    if m.player.position <> invalid then
+        reg.Write("lastPosition", m.player.position.ToStr())
+    end if
+    reg.Flush()
+end sub

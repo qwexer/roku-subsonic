@@ -137,6 +137,42 @@ function SubsonicCoverArtUrl(baseUrl as string, user as string, password as stri
     return url
 end function
 
+function SubsonicGetPlaylists(baseUrl as string, user as string, password as string) as dynamic
+    salt = GenerateSalt()
+    token = TokenAuth(password, salt)
+    url = baseUrl + "/rest/getPlaylists.view?" + SubsonicAuthQuery(user, token, salt)
+    json = HttpGetJson(url)
+    resp = SubsonicResponse(json)
+    if not SubsonicIsOk(resp) then return invalid
+    if resp.playlists <> invalid and resp.playlists.playlist <> invalid then
+        return resp.playlists.playlist
+    end if
+    return []
+end function
+
+function SubsonicGetPlaylist(baseUrl as string, user as string, password as string, playlistId as string) as dynamic
+    salt = GenerateSalt()
+    token = TokenAuth(password, salt)
+    url = baseUrl + "/rest/getPlaylist.view?id=" + UrlEncode(playlistId) + "&" + SubsonicAuthQuery(user, token, salt)
+    json = HttpGetJson(url)
+    resp = SubsonicResponse(json)
+    if not SubsonicIsOk(resp) then return invalid
+    return resp.playlist
+end function
+
+function SubsonicGetRandomSongs(baseUrl as string, user as string, password as string, count as integer) as dynamic
+    salt = GenerateSalt()
+    token = TokenAuth(password, salt)
+    url = baseUrl + "/rest/getRandomSongs.view?size=" + count.ToStr() + "&" + SubsonicAuthQuery(user, token, salt)
+    json = HttpGetJson(url)
+    resp = SubsonicResponse(json)
+    if not SubsonicIsOk(resp) then return invalid
+    if resp.randomSongs <> invalid and resp.randomSongs.song <> invalid then
+        return resp.randomSongs.song
+    end if
+    return []
+end function
+
 function SubsonicStreamUrl(baseUrl as string, user as string, password as string, songId as string) as string
     salt = "roku-subsonic"
     token = TokenAuth(password, salt)
