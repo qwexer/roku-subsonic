@@ -100,9 +100,11 @@ end sub
 sub onPoll()
     pos = m.player.position
     if pos <> invalid then
-        mins = int(pos / 60)
-        secs = int(pos) mod 60
-        m.progress.text = mins.ToStr() + ":" + right("0" + secs.ToStr(), 2)
+        mins = pos \ 60
+        secs = pos mod 60
+        secStr = NumToStr(secs)
+        if secs < 10 then secStr = "0" + secStr
+        m.progress.text = NumToStr(mins) + ":" + secStr
     end if
     if m.player.state = "finished" and m.playing then
         playNext()
@@ -195,7 +197,7 @@ sub saveResume()
     reg = CreateObject("roRegistrySection", "SubsonicSettings")
     reg.Write("lastTrackId", m.currentTrackId)
     if m.player.position <> invalid then
-        reg.Write("lastPosition", m.player.position.ToStr())
+        reg.Write("lastPosition", NumToStr(m.player.position))
     end if
     reg.Flush()
 end sub

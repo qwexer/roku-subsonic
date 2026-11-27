@@ -132,7 +132,7 @@ function SubsonicCoverArtUrl(baseUrl as string, user as string, password as stri
     salt = "roku-subsonic"
     token = TokenAuth(password, salt)
     url = baseUrl + "/rest/getCoverArt.view?id=" + UrlEncode(coverArtId)
-    url = url + "&size=" + size.ToStr()
+    url = url + "&size=" + NumToStr(size)
     url = url + "&" + SubsonicAuthQuery(user, token, salt)
     return url
 end function
@@ -163,7 +163,7 @@ end function
 function SubsonicGetRandomSongs(baseUrl as string, user as string, password as string, count as integer) as dynamic
     salt = GenerateSalt()
     token = TokenAuth(password, salt)
-    url = baseUrl + "/rest/getRandomSongs.view?size=" + count.ToStr() + "&" + SubsonicAuthQuery(user, token, salt)
+    url = baseUrl + "/rest/getRandomSongs.view?size=" + NumToStr(count) + "&" + SubsonicAuthQuery(user, token, salt)
     json = HttpGetJson(url)
     resp = SubsonicResponse(json)
     if not SubsonicIsOk(resp) then return invalid

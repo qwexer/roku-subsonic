@@ -28,3 +28,11 @@ function UrlEncode(s as string) as string
     ut = CreateObject("roUrlTransfer")
     return ut.Escape(s)
 end function
+
+function NumToStr(v as dynamic) as string
+    s = Str(v)
+    while left(s, 1) = " "
+        s = mid(s, 2)
+    end while
+    return s
+end function

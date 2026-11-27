@@ -14,7 +14,7 @@ function SubsonicErrorMessage(resp as dynamic) as string
                 if code = 40 then return "Authentication failed. Check credentials."
                 if code = 50 then return "User not found."
                 if code = 70 then return "Server error."
-                return "Error code " + code.ToStr()
+                return "Error code " + NumToStr(code)
             end if
         end if
         return "Request failed."
