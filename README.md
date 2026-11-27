@@ -27,7 +27,7 @@ Record the Roku IP and dev password locally (not in the vault).
 - `source/main.brs` — entry point
 - `source/screens/` — screen controllers
 - `source/api/` — Subsonic client + auth
-- `source/components/` — SceneGraph components
+- `components/` — SceneGraph components (top-level, not under source/)
 - `images/` — icons and splash screens
 
 ## Tracker
