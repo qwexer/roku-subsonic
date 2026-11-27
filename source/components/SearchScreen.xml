@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="SearchScreen" extends="Group">
+    <script type="text/brightscript" uri="pkg:/source/components/SearchScreen.brs" />
+    <children>
+        <Label id="title" text="Search" translation="[60,20]" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+        <TextEditBox id="query" translation="[60,70]" width="700" />
+        <Button id="searchBtn" text="Search" translation="[780,70]" />
+        <MarkupList id="list" translation="[60,140]" itemComponentName="BrowseItem" itemSize="[1000,90]" itemSpacing="[0,10]" />
+        <Label id="empty" text="" translation="[60,180]" color="0xAAAAAAFF" />
+    </children>
+</component>
