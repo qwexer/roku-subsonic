@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component name="SettingsScreen" extends="Group">
-    <script type="text/brightscript" uri="pkg:/source/components/SettingsScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/components/SettingsScreen.brs" />
     <children>
         <Label id="title" text="Settings" translation="[60,40]" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
         <Label id="lUrl" text="Server URL" translation="[60,100]" color="0xAAAAAAFF" />

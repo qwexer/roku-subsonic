@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component name="SearchScreen" extends="Group">
-    <script type="text/brightscript" uri="pkg:/source/components/SearchScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/components/SearchScreen.brs" />
     <children>
         <Label id="title" text="Search" translation="[60,20]" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
         <TextEditBox id="query" translation="[60,70]" width="700" />

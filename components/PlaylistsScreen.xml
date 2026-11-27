@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component name="PlaylistsScreen" extends="Group">
-    <script type="text/brightscript" uri="pkg:/source/components/PlaylistsScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/components/PlaylistsScreen.brs" />
     <children>
         <Label id="title" text="Playlists" translation="[60,20]" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
         <MarkupList id="list" translation="[60,80]" itemComponentName="BrowseItem" itemSize="[1000,90]" itemSpacing="[0,10]" />

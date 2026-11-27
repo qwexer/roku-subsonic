@@ -6,7 +6,7 @@ ZIP := $(BUILD_DIR)/$(APP_NAME).zip
 package:
 	mkdir -p $(BUILD_DIR)
 	rm -f $(ZIP)
-	zip -r $(ZIP) manifest source images -x "*.DS_Store" "*.gitkeep"
+	zip -r $(ZIP) manifest source components images -x "*.DS_Store" "*.gitkeep"
 	@echo "Packaged $(ZIP)"
 
 clean:

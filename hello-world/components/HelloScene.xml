@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component name="HelloScene" extends="Scene">
-    <script type="text/brightscript" uri="pkg:/source/HelloScene.brs" />
+    <script type="text/brightscript" uri="pkg:/components/HelloScene.brs" />
     <children>
         <Label text="Hello, Roku!" translation="[100,200]" color="0xFFFFFFFF" font="font:LargeBoldSystemFont" />
     </children>
