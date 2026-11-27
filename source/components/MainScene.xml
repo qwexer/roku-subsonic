@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="MainScene" extends="Scene">
+    <script type="text/brightscript" uri="pkg:/source/components/MainScene.brs" />
+    <children>
+        <Label id="title" text="Roku Subsonic" translation="[100,120]" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+        <Label id="subtitle" text="Music from your Ampache server" translation="[100,180]" color="0xAAAAAAFF" />
+        <Label id="hint" text="Press OK to continue (placeholder)" translation="[100,260]" color="0x666666FF" />
+    </children>
+</component>

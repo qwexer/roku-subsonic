@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="NowPlayingScreen" extends="Group">
+    <script type="text/brightscript" uri="pkg:/source/components/NowPlayingScreen.brs" />
+    <children>
+        <Label id="title" text="Now Playing" translation="[60,60]" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+        <Label id="body" text="Track info, art, controls (placeholder)" translation="[60,120]" color="0xAAAAAAFF" />
+    </children>
+</component>
