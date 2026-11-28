@@ -22,6 +22,7 @@ sub init()
     m.queueIndex = 0
     m.playing = false
     m.shuffle = false
+    m.task = invalid
     m.top.setFocus(true)
 
     ' Resume last track if stored
@@ -29,7 +30,7 @@ sub init()
     lastId = reg.Read("lastTrackId")
     if lastId <> "" then
         lp = reg.Read("lastPosition")
-        if lp <> "" then m.resumePosition = lp.ToInt()
+        if lp <> "" then m.resumePosition = Val(lp)
         m.top.playTrackId = lastId
     end if
 end sub
@@ -41,10 +42,33 @@ sub onQueueIds()
     m.queueIndex = 0
 end sub
 
+sub startTask(url as string, cb as string)
+    t = CreateObject("roSGNode", "SubsonicTask")
+    t.url = url
+    t.observeField("status", cb)
+    m.task = t
+    t.control = "RUN"
+end sub
+
 sub onShuffleAll()
+    print "NowPlaying onShuffleAll"
     if not m.top.shuffleAll then return
-    songs = SubsonicGetRandomSongs(m.baseUrl, m.user, m.pass, 50)
-    if songs = invalid then return
+    m.top.shuffleAll = false
+    url = m.baseUrl + "/rest/getRandomSongs.view?size=50&" + SubsonicAuthQuery(m.user, m.pass)
+    startTask(url, "onRandomSongsTaskDone")
+end sub
+
+sub onRandomSongsTaskDone()
+    print "NowPlaying onRandomSongsTaskDone"
+    t = m.task
+    if t = invalid then return
+    json = ParseJSON(t.body)
+    resp = SubsonicResponse(json)
+    if not SubsonicIsOk(resp) then return
+    songs = []
+    if resp.randomSongs <> invalid and resp.randomSongs.song <> invalid then
+        songs = resp.randomSongs.song
+    end if
     m.queue = []
     for each s in songs
         m.queue.push(s.id)
@@ -53,7 +77,6 @@ sub onShuffleAll()
     if m.queue.count() > 0 then
         playTrack(m.queue[0])
     end if
-    m.top.shuffleAll = false
 end sub
 
 sub onPlayTrackId()
@@ -64,11 +87,26 @@ end sub
 
 sub playTrack(trackId as string)
     m.currentTrackId = trackId
-    song = SubsonicGetSong(m.baseUrl, m.user, m.pass, trackId)
-    if song = invalid then
+    url = m.baseUrl + "/rest/getSong.view?id=" + UrlEncode(trackId) + "&" + SubsonicAuthQuery(m.user, m.pass)
+    t = CreateObject("roSGNode", "SubsonicTask")
+    t.url = url
+    t.observeField("status", "onSongTaskDone")
+    m.songTask = t
+    m.songTaskTrackId = trackId
+    t.control = "RUN"
+end sub
+
+sub onSongTaskDone()
+    t = m.songTask
+    if t = invalid then return
+    json = ParseJSON(t.body)
+    resp = SubsonicResponse(json)
+    if not SubsonicIsOk(resp) or resp.song = invalid then
         m.title.text = "Failed to load track"
         return
     end if
+    song = resp.song
+    trackId = m.songTaskTrackId
     m.title.text = song.title
     m.artist.text = song.artist
     m.album.text = song.album
@@ -98,10 +136,10 @@ sub onPlayerState()
 end sub
 
 sub onPoll()
-    pos = m.player.position
-    if pos <> invalid then
-        mins = pos \ 60
-        secs = pos mod 60
+    curPos = m.player.position
+    if curPos <> invalid then
+        mins = Int(curPos / 60)
+        secs = curPos mod 60
         secStr = NumToStr(secs)
         if secs < 10 then secStr = "0" + secStr
         m.progress.text = NumToStr(mins) + ":" + secStr

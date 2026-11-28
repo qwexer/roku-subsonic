@@ -1,10 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component name="SearchScreen" extends="Group">
+    <interface>
+        <field id="playRequest" type="assocarray" />
+        <field id="drillRequest" type="assocarray" />
+        <field id="searchQuery" type="string" onChange="onSearchQueryChanged" />
+    </interface>
     <script type="text/brightscript" uri="pkg:/components/SearchScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/source/api/auth.brs" />
+    <script type="text/brightscript" uri="pkg:/source/api/subsonic.brs" />
+    <script type="text/brightscript" uri="pkg:/source/api/errors.brs" />
     <children>
         <Label id="title" text="Search" translation="[60,20]" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
-        <TextEditBox id="query" translation="[60,70]" width="700" />
-        <Button id="searchBtn" text="Search" translation="[780,70]" />
+        <TextEditBox id="query" translation="[60,70]" width="700" focusable="true" />
+        <Button id="searchBtn" text="Search" translation="[780,70]" focusable="true" />
         <MarkupList id="list" translation="[60,140]" itemComponentName="BrowseItem" itemSize="[1000,90]" itemSpacing="[0,10]" />
         <Label id="empty" text="" translation="[60,180]" color="0xAAAAAAFF" />
     </children>

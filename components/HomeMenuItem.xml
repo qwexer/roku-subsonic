@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="HomeMenuItem" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="update" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/HomeMenuItem.brs" />
+    <children>
+        <Label id="label" translation="[10,20]" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
+    </children>
+</component>

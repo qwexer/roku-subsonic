@@ -4,6 +4,7 @@
     <children>
         <Label id="title" text="Roku Subsonic" translation="[100,120]" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
         <Label id="subtitle" text="Music from your Ampache server" translation="[100,180]" color="0xAAAAAAFF" />
-        <Label id="hint" text="Press OK to continue (placeholder)" translation="[100,260]" color="0x666666FF" />
+        <Label id="hint" text="OK: Browse   *: Settings   Play: Search" translation="[100,260]" color="0x666666FF" />
+        <Group id="screenStack" translation="[0,0]" focusable="true" />
     </children>
 </component>

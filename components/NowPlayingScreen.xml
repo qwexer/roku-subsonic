@@ -6,6 +6,9 @@
         <field id="shuffleAll" type="boolean" onChange="onShuffleAll" />
     </interface>
     <script type="text/brightscript" uri="pkg:/components/NowPlayingScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/source/api/auth.brs" />
+    <script type="text/brightscript" uri="pkg:/source/api/subsonic.brs" />
+    <script type="text/brightscript" uri="pkg:/source/api/errors.brs" />
     <children>
         <Poster id="art" width="320" height="320" translation="[60,60]" />
         <Label id="title" text="" translation="[420,80]" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />

@@ -1,8 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component name="HomeScreen" extends="Group">
+<component name="HomeScreen" extends="Group" focusable="true">
+    <interface>
+        <field id="playRequest" type="assocarray" />
+        <field id="drillRequest" type="assocarray" />
+        <field id="openScreen" type="string" />
+        <field id="pendingSearchQuery" type="string" />
+        <field id="browseMode" type="string" />
+    </interface>
     <script type="text/brightscript" uri="pkg:/components/HomeScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/source/api/auth.brs" />
+    <script type="text/brightscript" uri="pkg:/source/api/subsonic.brs" />
+    <script type="text/brightscript" uri="pkg:/source/api/errors.brs" />
     <children>
-        <Label id="title" text="Home" translation="[60,60]" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
-        <Label id="body" text="Browse / Search / Settings (placeholder)" translation="[60,120]" color="0xAAAAAAFF" />
+        <Label id="title" text="Roku Subsonic" translation="[60,30]" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+        <Label id="browseSection" text="Browse" translation="[60,80]" font="font:MediumBoldSystemFont" color="0xAAAAAAFF" />
+        <MarkupGrid id="navGrid" translation="[60,110]" itemComponentName="HomeCard" itemSize="[150,180]" itemSpacing="[20,20]" numRows="1" numColumns="5" />
+        <Label id="albumsSection" text="Recent Albums" translation="[60,320]" font="font:MediumBoldSystemFont" color="0xAAAAAAFF" />
+        <MarkupGrid id="albumGrid" translation="[60,350]" itemComponentName="HomeCard" itemSize="[150,180]" itemSpacing="[20,20]" numRows="2" numColumns="5" />
+        <Label id="empty" text="" translation="[60,720]" color="0xAAAAAAFF" />
+        <Timer id="loadTimer" duration="2" repeat="false" />
     </children>
 </component>

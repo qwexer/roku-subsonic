@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component name="PlaylistsScreen" extends="Group">
+    <interface>
+        <field id="playRequest" type="assocarray" />
+    </interface>
     <script type="text/brightscript" uri="pkg:/components/PlaylistsScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/source/api/auth.brs" />
+    <script type="text/brightscript" uri="pkg:/source/api/subsonic.brs" />
+    <script type="text/brightscript" uri="pkg:/source/api/errors.brs" />
     <children>
         <Label id="title" text="Playlists" translation="[60,20]" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
         <MarkupList id="list" translation="[60,80]" itemComponentName="BrowseItem" itemSize="[1000,90]" itemSpacing="[0,10]" />

@@ -9,8 +9,14 @@ A sideloaded Roku channel that streams music from the household **Ampache** serv
 make package          # creates build/roku-subsonic.zip
 ```
 
-Then upload `build/roku-subsonic.zip` via the Roku developer web UI
-(`http://<roku-ip>`) after enabling developer mode.
+Then sideload `build/roku-subsonic.zip` via the Roku developer web UI
+(`http://<roku-ip>`, digest auth, user `rokudev`) after enabling developer mode,
+or via **Roku Dev Studio** (installed at `~/.local/share/roku-dev-studio/`,
+MCP server `roku-dev-studio` wired into OpenCode) which drives the device
+directly: sideload, launch, console, screenshots, keypresses.
+
+Target device: Roku Streaming Stick+ at `192.168.68.63` ("Virus Stick"),
+ECP set to Permissive. Dev password recorded locally.
 
 ## Enable Roku developer mode
 
@@ -28,6 +34,8 @@ Record the Roku IP and dev password locally (not in the vault).
 - `source/screens/` — screen controllers
 - `source/api/` — Subsonic client + auth
 - `components/` — SceneGraph components (top-level, not under source/)
+  - `HomeCard` — card component (poster + label) used by the home screen grids
+  - `HomeScreen` — home screen: card grid (Search/Artists/Albums/Playlists/Settings) with icons, plus a recent-albums card grid loaded from the server
 - `images/` — icons and splash screens
 
 ## Tracker

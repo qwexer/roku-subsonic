@@ -8,10 +8,9 @@ function SubsonicClientName() as string
     return "roku-subsonic"
 end function
 
-function SubsonicAuthQuery(user as string, token as string, salt as string) as string
+function SubsonicAuthQuery(user as string, password as string) as string
     q = "u=" + UrlEncode(user)
-    q = q + "&t=" + token
-    q = q + "&s=" + salt
+    q = q + "&p=" + UrlEncode(password)
     q = q + "&v=" + SubsonicApiVersion()
     q = q + "&c=" + SubsonicClientName()
     q = q + "&f=json"
@@ -56,9 +55,7 @@ end function
 
 ' Connection test.
 function SubsonicPing(baseUrl as string, user as string, password as string) as boolean
-    salt = GenerateSalt()
-    token = TokenAuth(password, salt)
-    url = baseUrl + "/rest/ping.view?" + SubsonicAuthQuery(user, token, salt)
+    url = baseUrl + "/rest/ping.view?" + SubsonicAuthQuery(user, password)
     json = HttpGetJson(url)
     resp = SubsonicResponse(json)
     return SubsonicIsOk(resp)
@@ -66,9 +63,7 @@ end function
 
 ' Artists list (flattened).
 function SubsonicGetArtists(baseUrl as string, user as string, password as string) as object
-    salt = GenerateSalt()
-    token = TokenAuth(password, salt)
-    url = baseUrl + "/rest/getArtists.view?" + SubsonicAuthQuery(user, token, salt)
+    url = baseUrl + "/rest/getArtists.view?" + SubsonicAuthQuery(user, password)
     json = HttpGetJson(url)
     resp = SubsonicResponse(json)
     if not SubsonicIsOk(resp) then return invalid
@@ -86,9 +81,7 @@ function SubsonicGetArtists(baseUrl as string, user as string, password as strin
 end function
 
 function SubsonicGetArtist(baseUrl as string, user as string, password as string, artistId as string) as dynamic
-    salt = GenerateSalt()
-    token = TokenAuth(password, salt)
-    url = baseUrl + "/rest/getArtist.view?id=" + UrlEncode(artistId) + "&" + SubsonicAuthQuery(user, token, salt)
+    url = baseUrl + "/rest/getArtist.view?id=" + UrlEncode(artistId) + "&" + SubsonicAuthQuery(user, password)
     json = HttpGetJson(url)
     resp = SubsonicResponse(json)
     if not SubsonicIsOk(resp) then return invalid
@@ -96,9 +89,7 @@ function SubsonicGetArtist(baseUrl as string, user as string, password as string
 end function
 
 function SubsonicGetAlbum(baseUrl as string, user as string, password as string, albumId as string) as dynamic
-    salt = GenerateSalt()
-    token = TokenAuth(password, salt)
-    url = baseUrl + "/rest/getAlbum.view?id=" + UrlEncode(albumId) + "&" + SubsonicAuthQuery(user, token, salt)
+    url = baseUrl + "/rest/getAlbum.view?id=" + UrlEncode(albumId) + "&" + SubsonicAuthQuery(user, password)
     json = HttpGetJson(url)
     resp = SubsonicResponse(json)
     if not SubsonicIsOk(resp) then return invalid
@@ -106,9 +97,7 @@ function SubsonicGetAlbum(baseUrl as string, user as string, password as string,
 end function
 
 function SubsonicGetSong(baseUrl as string, user as string, password as string, songId as string) as dynamic
-    salt = GenerateSalt()
-    token = TokenAuth(password, salt)
-    url = baseUrl + "/rest/getSong.view?id=" + UrlEncode(songId) + "&" + SubsonicAuthQuery(user, token, salt)
+    url = baseUrl + "/rest/getSong.view?id=" + UrlEncode(songId) + "&" + SubsonicAuthQuery(user, password)
     json = HttpGetJson(url)
     resp = SubsonicResponse(json)
     if not SubsonicIsOk(resp) then return invalid
@@ -116,11 +105,9 @@ function SubsonicGetSong(baseUrl as string, user as string, password as string, 
 end function
 
 function SubsonicSearch3(baseUrl as string, user as string, password as string, query as string) as dynamic
-    salt = GenerateSalt()
-    token = TokenAuth(password, salt)
     url = baseUrl + "/rest/search3.view?query=" + UrlEncode(query)
     url = url + "&artistCount=20&albumCount=20&songCount=50"
-    url = url + "&" + SubsonicAuthQuery(user, token, salt)
+    url = url + "&" + SubsonicAuthQuery(user, password)
     json = HttpGetJson(url)
     resp = SubsonicResponse(json)
     if not SubsonicIsOk(resp) then return invalid
@@ -128,19 +115,14 @@ function SubsonicSearch3(baseUrl as string, user as string, password as string, 
 end function
 
 function SubsonicCoverArtUrl(baseUrl as string, user as string, password as string, coverArtId as string, size as integer) as string
-    ' Use a stable salt so URLs are identical across calls and Roku can cache images.
-    salt = "roku-subsonic"
-    token = TokenAuth(password, salt)
     url = baseUrl + "/rest/getCoverArt.view?id=" + UrlEncode(coverArtId)
     url = url + "&size=" + NumToStr(size)
-    url = url + "&" + SubsonicAuthQuery(user, token, salt)
+    url = url + "&" + SubsonicAuthQuery(user, password)
     return url
 end function
 
 function SubsonicGetPlaylists(baseUrl as string, user as string, password as string) as dynamic
-    salt = GenerateSalt()
-    token = TokenAuth(password, salt)
-    url = baseUrl + "/rest/getPlaylists.view?" + SubsonicAuthQuery(user, token, salt)
+    url = baseUrl + "/rest/getPlaylists.view?" + SubsonicAuthQuery(user, password)
     json = HttpGetJson(url)
     resp = SubsonicResponse(json)
     if not SubsonicIsOk(resp) then return invalid
@@ -151,9 +133,7 @@ function SubsonicGetPlaylists(baseUrl as string, user as string, password as str
 end function
 
 function SubsonicGetPlaylist(baseUrl as string, user as string, password as string, playlistId as string) as dynamic
-    salt = GenerateSalt()
-    token = TokenAuth(password, salt)
-    url = baseUrl + "/rest/getPlaylist.view?id=" + UrlEncode(playlistId) + "&" + SubsonicAuthQuery(user, token, salt)
+    url = baseUrl + "/rest/getPlaylist.view?id=" + UrlEncode(playlistId) + "&" + SubsonicAuthQuery(user, password)
     json = HttpGetJson(url)
     resp = SubsonicResponse(json)
     if not SubsonicIsOk(resp) then return invalid
@@ -161,9 +141,7 @@ function SubsonicGetPlaylist(baseUrl as string, user as string, password as stri
 end function
 
 function SubsonicGetRandomSongs(baseUrl as string, user as string, password as string, count as integer) as dynamic
-    salt = GenerateSalt()
-    token = TokenAuth(password, salt)
-    url = baseUrl + "/rest/getRandomSongs.view?size=" + NumToStr(count) + "&" + SubsonicAuthQuery(user, token, salt)
+    url = baseUrl + "/rest/getRandomSongs.view?size=" + NumToStr(count) + "&" + SubsonicAuthQuery(user, password)
     json = HttpGetJson(url)
     resp = SubsonicResponse(json)
     if not SubsonicIsOk(resp) then return invalid
@@ -174,9 +152,7 @@ function SubsonicGetRandomSongs(baseUrl as string, user as string, password as s
 end function
 
 function SubsonicStreamUrl(baseUrl as string, user as string, password as string, songId as string) as string
-    salt = "roku-subsonic"
-    token = TokenAuth(password, salt)
     url = baseUrl + "/rest/stream.view?id=" + UrlEncode(songId)
-    url = url + "&" + SubsonicAuthQuery(user, token, salt)
+    url = url + "&" + SubsonicAuthQuery(user, password)
     return url
 end function

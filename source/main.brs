@@ -6,6 +6,9 @@ sub Main()
 
     scene = screen.CreateScene("MainScene")
     screen.Show()
+    scene.setFocus(true)
+    ' keep reference to avoid unused warning
+    m.scene = scene
 
     ' Simple event loop; the scene handles its own navigation.
     while true

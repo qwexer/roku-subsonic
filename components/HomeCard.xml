@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="HomeCard" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="update" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/HomeCard.brs" />
+    <children>
+        <Poster id="poster" width="120" height="120" />
+        <Label id="label" translation="[0,128]" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" width="120" wrap="true" />
+    </children>
+</component>

@@ -1,16 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component name="SettingsScreen" extends="Group">
     <script type="text/brightscript" uri="pkg:/components/SettingsScreen.brs" />
+    <script type="text/brightscript" uri="pkg:/source/api/auth.brs" />
+    <script type="text/brightscript" uri="pkg:/source/api/subsonic.brs" />
+    <script type="text/brightscript" uri="pkg:/source/api/errors.brs" />
     <children>
         <Label id="title" text="Settings" translation="[60,40]" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
         <Label id="lUrl" text="Server URL" translation="[60,100]" color="0xAAAAAAFF" />
-        <TextEditBox id="url" translation="[60,130]" width="900" />
+        <TextEditBox id="url" translation="[60,130]" width="900" focusable="true" />
         <Label id="lUser" text="Username" translation="[60,190]" color="0xAAAAAAFF" />
-        <TextEditBox id="user" translation="[60,220]" width="900" />
+        <TextEditBox id="user" translation="[60,220]" width="900" focusable="true" />
         <Label id="lPass" text="Password" translation="[60,280]" color="0xAAAAAAFF" />
-        <TextEditBox id="pass" translation="[60,310]" width="900" secureMode="true" />
-        <Button id="save" text="Save" translation="[60,400]" />
-        <Button id="test" text="Test Connection" translation="[260,400]" />
+        <TextEditBox id="pass" translation="[60,310]" width="900" secureMode="true" focusable="true" />
+        <Button id="save" text="Save" translation="[60,400]" focusable="true" />
+        <Button id="test" text="Test Connection" translation="[260,400]" focusable="true" />
         <Label id="status" text="" translation="[60,470]" color="0xFFFFFFFF" />
     </children>
 </component>
