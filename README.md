@@ -36,6 +36,7 @@ Record the Roku IP and dev password locally (not in the vault).
 - `components/` — SceneGraph components (top-level, not under source/)
   - `HomeCard` — card component (poster + label) used by the home screen grids
   - `HomeScreen` — home screen: card grid (Search/Artists/Albums/Playlists/Settings) with icons, plus a recent-albums card grid loaded from the server
+  - `NowPlayingScreen` — now playing: album art, title/artist/album, queue position, status, elapsed/total progress bar, transport controls (prev, rewind 10s, play/pause, fast-forward 10s, next), shuffle and repeat (off/all/one) toggles
 - `images/` — icons and splash screens
 
 ## Tracker

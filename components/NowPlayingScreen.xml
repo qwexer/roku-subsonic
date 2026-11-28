@@ -10,11 +10,33 @@
     <script type="text/brightscript" uri="pkg:/source/api/subsonic.brs" />
     <script type="text/brightscript" uri="pkg:/source/api/errors.brs" />
     <children>
-        <Poster id="art" width="320" height="320" translation="[60,60]" />
-        <Label id="title" text="" translation="[420,80]" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
-        <Label id="artist" text="" translation="[420,130]" color="0xAAAAAAFF" />
-        <Label id="album" text="" translation="[420,170]" color="0xAAAAAAFF" />
-        <Label id="progress" text="0:00" translation="[420,230]" color="0xFFFFFFFF" />
+        <Poster id="art" width="360" height="360" translation="[60,70]" />
+        <Label id="title" text="" translation="[460,70]" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+        <Label id="artist" text="" translation="[460,120]" color="0xAAAAAAFF" />
+        <Label id="album" text="" translation="[460,155]" color="0xAAAAAAFF" />
+        <Label id="queuePos" text="" translation="[460,195]" color="0x666666FF" font="font:SmallSystemFont" />
+        <Label id="status" text="" translation="[460,225]" color="0x1DB954FF" font="font:MediumBoldSystemFont" />
+
+        <Label id="elapsed" text="0:00" translation="[460,275]" color="0xFFFFFFFF" />
+        <Rectangle id="progressTrack" width="520" height="8" translation="[520,288]" color="0x333333FF" />
+        <Rectangle id="progressFill" width="0" height="8" translation="[520,288]" color="0x1DB954FF" />
+        <Label id="duration" text="0:00" translation="[1050,275]" color="0xFFFFFFFF" />
+
+        <LayoutGroup id="controls" translation="[460,330]" layoutDirection="horiz" itemSpacings="[10]" vertAlignment="center">
+            <Button id="btnPrev" text="|<" minWidth="72" height="52" showFocusFootprint="true" />
+            <Button id="btnRew" text="<<" minWidth="72" height="52" showFocusFootprint="true" />
+            <Button id="btnPlay" text="Play" minWidth="90" height="52" showFocusFootprint="true" />
+            <Button id="btnFfwd" text=">>" minWidth="72" height="52" showFocusFootprint="true" />
+            <Button id="btnNext" text=">|" minWidth="72" height="52" showFocusFootprint="true" />
+        </LayoutGroup>
+
+        <LayoutGroup id="toggles" translation="[460,400]" layoutDirection="horiz" itemSpacings="[10]" vertAlignment="center">
+            <Button id="btnShuffle" text="Shuffle: Off" minWidth="150" height="44" showFocusFootprint="true" />
+            <Button id="btnRepeat" text="Repeat: All" minWidth="150" height="44" showFocusFootprint="true" />
+        </LayoutGroup>
+
+        <Label id="hint" text="Play/Pause: play  Seek: rewind/ffwd  Left/Right: focus  *: shuffle" translation="[460,470]" color="0x666666FF" font="font:SmallSystemFont" />
+
         <Audio id="player" />
         <Timer id="poll" repeat="true" duration="1" />
     </children>
